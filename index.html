@@ -7,89 +7,225 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="আম্মার ফোন">
-<meta name="theme-color" content="#1a472a">
+<meta name="theme-color" content="#1a0533">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>আম্মার ফোন</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
-  :root {
-    --green-deep:#1a472a; --green-mid:#2d6a4f; --green-light:#40916c;
-    --gold:#f4a261; --cream:#fdfaf5; --text-dark:#1a1a1a;
-    --shadow:0 4px 20px rgba(0,0,0,0.15); --radius:20px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Hind Siliguri',sans-serif;background:var(--cream);min-height:100vh;overflow-x:hidden;}
-  .header{background:linear-gradient(135deg,var(--green-deep),var(--green-mid));color:white;padding:18px 20px 14px;
-    text-align:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,0.25);}
-  .header h1{font-size:1.6rem;font-weight:700;}
-  .header p{font-size:0.85rem;opacity:0.8;margin-top:2px;}
-  .admin-btn{position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.15);
-    border:1px solid rgba(255,255,255,0.3);color:white;font-size:0.72rem;
-    font-family:'Hind Siliguri',sans-serif;padding:5px 10px;border-radius:20px;cursor:pointer;}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:20px 16px;max-width:500px;margin:0 auto;}
-  .card{background:white;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
-    cursor:pointer;border:2px solid transparent;position:relative;-webkit-tap-highlight-color:transparent;}
-  .card:active{transform:scale(0.96);border-color:var(--gold);}
-  .card-photo{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;}
-  .card-photo-placeholder{width:100%;aspect-ratio:1/1;background:linear-gradient(135deg,#c8e6c9,#a5d6a7);
-    display:flex;align-items:center;justify-content:center;font-size:3.5rem;}
-  .card-info{padding:10px 10px 12px;text-align:center;}
-  .card-name{font-size:1rem;font-weight:700;color:var(--text-dark);}
-  .card-relation{font-size:0.8rem;color:var(--green-mid);font-weight:600;margin-top:2px;}
-  .call-badge{position:absolute;top:8px;right:8px;background:#25D366;color:white;border-radius:50%;
-    width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:1rem;
-    box-shadow:0 2px 6px rgba(0,0,0,0.2);}
-  /* ADMIN */
-  .admin-panel{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;align-items:flex-end;justify-content:center;}
-  .admin-panel.active{display:flex;}
-  .admin-sheet{background:white;width:100%;max-width:500px;border-radius:24px 24px 0 0;max-height:92vh;overflow-y:auto;padding:24px 20px 40px;}
-  .admin-title{font-size:1.2rem;font-weight:700;color:var(--green-deep);margin-bottom:16px;text-align:center;}
-  .pin-screen{text-align:center;}
-  .pin-screen p{color:#444;margin-bottom:16px;font-size:0.95rem;}
-  .pin-dots{display:flex;justify-content:center;gap:12px;margin-bottom:20px;}
-  .pin-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--green-mid);background:transparent;transition:background 0.2s;}
-  .pin-dot.filled{background:var(--green-mid);}
-  .pin-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:280px;margin:0 auto;}
-  .pin-key{background:var(--cream);border:1px solid #ddd;border-radius:12px;padding:16px;font-size:1.4rem;
-    font-weight:600;cursor:pointer;font-family:'Hind Siliguri',sans-serif;color:var(--text-dark);}
-  .pin-key:active{background:var(--green-light);color:white;}
-  .pin-key.del{font-size:1rem;color:#e74c3c;}
-  .pin-error{color:#e74c3c;font-size:0.85rem;margin-top:8px;min-height:20px;}
-  .form-group{margin-bottom:14px;}
-  .form-group label{display:block;font-size:0.85rem;font-weight:600;color:var(--green-deep);margin-bottom:5px;}
-  .form-group input{width:100%;padding:10px 14px;border:1.5px solid #ddd;border-radius:10px;
-    font-size:0.95rem;font-family:'Hind Siliguri',sans-serif;color:var(--text-dark);outline:none;}
-  .form-group input:focus{border-color:var(--green-mid);}
-  .photo-preview{width:80px;height:80px;border-radius:50%;object-fit:cover;
-    border:3px solid var(--green-light);margin:8px auto;display:block;}
-  .btn-row{display:flex;gap:10px;margin-top:16px;}
-  .btn-primary{flex:1;background:var(--green-mid);color:white;border:none;border-radius:12px;padding:12px;
-    font-size:1rem;font-family:'Hind Siliguri',sans-serif;font-weight:600;cursor:pointer;}
-  .btn-secondary{flex:1;background:white;color:var(--text-dark);border:1.5px solid #ddd;border-radius:12px;
-    padding:12px;font-size:1rem;font-family:'Hind Siliguri',sans-serif;cursor:pointer;}
-  .btn-danger{background:#fff0f0;color:#e74c3c;border:1.5px solid #fdd;border-radius:12px;
-    padding:8px 14px;font-size:0.85rem;font-family:'Hind Siliguri',sans-serif;cursor:pointer;}
-  .btn-phonebook{width:100%;background:linear-gradient(135deg,#1565c0,#1976d2);color:white;border:none;
-    border-radius:12px;padding:12px;font-size:1rem;font-family:'Hind Siliguri',sans-serif;
-    font-weight:600;cursor:pointer;margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:8px;}
-  .contact-list-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f0f0;}
-  .contact-list-item img{width:44px;height:44px;border-radius:50%;object-fit:cover;
-    border:2px solid var(--green-light);flex-shrink:0;}
-  .contact-list-avatar{width:44px;height:44px;border-radius:50%;background:var(--green-light);
-    display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
-  .contact-list-info{flex:1;}
-  .contact-list-name{font-weight:600;font-size:0.95rem;}
-  .contact-list-rel{font-size:0.78rem;color:var(--green-mid);}
-  .section-label{font-size:0.8rem;font-weight:700;color:#444;text-transform:uppercase;letter-spacing:1px;margin:16px 0 8px;}
-  .add-new-btn{width:100%;background:linear-gradient(135deg,var(--green-mid),var(--green-light));color:white;
-    border:none;border-radius:14px;padding:13px;font-size:1rem;font-family:'Hind Siliguri',sans-serif;
-    font-weight:700;cursor:pointer;margin-top:10px;}
-  .empty-state{text-align:center;color:#aaa;padding:30px 0;font-size:0.9rem;}
-  .phone-prefix{display:flex;align-items:center;border:1.5px solid #ddd;border-radius:10px;overflow:hidden;}
-  .phone-prefix span{background:#f0f0f0;padding:10px 12px;font-size:0.95rem;color:#555;border-right:1px solid #ddd;white-space:nowrap;}
-  .phone-prefix input{flex:1;border:none!important;border-radius:0!important;padding:10px 12px;}
-  .phone-prefix input:focus{outline:none;}
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body {
+  font-family:'Hind Siliguri',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  background: linear-gradient(160deg, #0f0c29, #302b63, #24243e);
+  background-attachment: fixed;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  color: white;
+  padding: 18px 20px 14px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header h1 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #f9d423, #ff4e50, #f9d423);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s infinite linear;
+}
+@keyframes shimmer { 0%{background-position:0%} 100%{background-position:200%} }
+.header p { font-size: 0.85rem; opacity: 0.7; margin-top: 2px; color: #ddd; }
+.admin-btn {
+  position: absolute; top: 14px; right: 14px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: white; font-size: 0.72rem;
+  font-family: 'Hind Siliguri', sans-serif;
+  padding: 5px 10px; border-radius: 20px; cursor: pointer;
+}
+
+/* ── DRAG HINT ── */
+.drag-hint {
+  text-align: center;
+  color: rgba(255,255,255,0.45);
+  font-size: 0.75rem;
+  padding: 8px 0 0;
+  letter-spacing: 0.5px;
+}
+
+/* ── GRID ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  padding: 16px 16px 30px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ── CARD GLOW COLORS (cycles through) ── */
+:root {
+  --g0: #f9d423, #ff4e50;
+  --g1: #43e97b, #38f9d7;
+  --g2: #4facfe, #00f2fe;
+  --g3: #fa709a, #fee140;
+  --g4: #a18cd1, #fbc2eb;
+  --g5: #f093fb, #f5576c;
+  --g6: #4facfe, #43e97b;
+  --g7: #ffecd2, #fcb69f;
+}
+
+.card {
+  border-radius: 22px;
+  overflow: visible;
+  cursor: pointer;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s;
+  touch-action: none;
+}
+.card:active { transform: scale(0.95); }
+
+/* glow ring behind card */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 26px;
+  z-index: -1;
+  opacity: 0.75;
+  filter: blur(10px);
+  animation: glowPulse 2.5s ease-in-out infinite alternate;
+}
+@keyframes glowPulse { from{opacity:0.5;filter:blur(8px)} to{opacity:1;filter:blur(16px)} }
+
+.card:nth-child(8n+1)::before { background: linear-gradient(135deg, #f9d423, #ff4e50); }
+.card:nth-child(8n+2)::before { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+.card:nth-child(8n+3)::before { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+.card:nth-child(8n+4)::before { background: linear-gradient(135deg, #fa709a, #fee140); }
+.card:nth-child(8n+5)::before { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
+.card:nth-child(8n+6)::before { background: linear-gradient(135deg, #f093fb, #f5576c); }
+.card:nth-child(8n+7)::before { background: linear-gradient(135deg, #4facfe, #43e97b); }
+.card:nth-child(8n+0)::before { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
+
+.card-inner {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 22px;
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+}
+
+.card-photo {
+  width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block;
+  border-radius: 20px 20px 0 0;
+}
+.card-photo-placeholder {
+  width: 100%; aspect-ratio: 1/1;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+  display: flex; align-items: center; justify-content: center; font-size: 3.5rem;
+}
+.card-info { padding: 10px 8px 12px; text-align: center; }
+.card-name { font-size: 1rem; font-weight: 700; color: white; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
+.card-relation { font-size: 0.8rem; color: rgba(255,255,255,0.7); font-weight: 600; margin-top: 2px; }
+
+.call-badge {
+  position: absolute; top: 8px; right: 8px;
+  background: #25D366; color: white; border-radius: 50%;
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; box-shadow: 0 2px 8px rgba(37,211,102,0.5);
+  z-index: 2;
+}
+
+/* dragging state */
+.card.dragging {
+  opacity: 0.4;
+  transform: scale(0.95);
+}
+.card.drag-over .card-inner {
+  border: 2px solid #f9d423;
+  box-shadow: 0 0 20px rgba(249,212,35,0.6);
+}
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  grid-column: 1/-1;
+  text-align: center; color: rgba(255,255,255,0.5);
+  padding: 60px 20px;
+}
+
+/* ── ADMIN PANEL ── */
+.admin-panel {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7); z-index: 200;
+  align-items: flex-end; justify-content: center;
+}
+.admin-panel.active { display: flex; }
+.admin-sheet {
+  background: #1a1a2e;
+  border: 1px solid rgba(255,255,255,0.1);
+  width: 100%; max-width: 500px;
+  border-radius: 24px 24px 0 0;
+  max-height: 92vh; overflow-y: auto;
+  padding: 24px 20px 40px;
+  color: white;
+}
+.admin-title { font-size: 1.2rem; font-weight: 700; color: #f9d423; margin-bottom: 16px; text-align: center; }
+
+.pin-screen { text-align: center; }
+.pin-screen p { color: rgba(255,255,255,0.6); margin-bottom: 16px; font-size: 0.95rem; }
+.pin-dots { display: flex; justify-content: center; gap: 12px; margin-bottom: 20px; }
+.pin-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #f9d423; background: transparent; transition: background 0.2s; }
+.pin-dot.filled { background: #f9d423; }
+.pin-keypad { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; max-width: 280px; margin: 0 auto; }
+.pin-key {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px; padding: 16px; font-size: 1.4rem; font-weight: 600;
+  cursor: pointer; font-family: 'Hind Siliguri', sans-serif; color: white;
+}
+.pin-key:active { background: rgba(249,212,35,0.3); }
+.pin-key.del { font-size: 1rem; color: #ff4e50; }
+.pin-error { color: #ff4e50; font-size: 0.85rem; margin-top: 8px; min-height: 20px; }
+
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: #f9d423; margin-bottom: 5px; }
+.form-group input {
+  width: 100%; padding: 10px 14px;
+  background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 10px; font-size: 0.95rem;
+  font-family: 'Hind Siliguri', sans-serif; color: white; outline: none;
+}
+.form-group input::placeholder { color: rgba(255,255,255,0.35); }
+.form-group input:focus { border-color: #f9d423; }
+.photo-preview { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid #f9d423; margin: 8px auto; display: block; }
+.btn-row { display: flex; gap: 10px; margin-top: 16px; }
+.btn-primary { flex: 1; background: linear-gradient(135deg, #f9d423, #ff4e50); color: white; border: none; border-radius: 12px; padding: 12px; font-size: 1rem; font-family: 'Hind Siliguri', sans-serif; font-weight: 600; cursor: pointer; }
+.btn-secondary { flex: 1; background: rgba(255,255,255,0.08); color: white; border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 12px; font-size: 1rem; font-family: 'Hind Siliguri', sans-serif; cursor: pointer; }
+.btn-danger { background: rgba(231,76,60,0.15); color: #ff6b6b; border: 1px solid rgba(231,76,60,0.3); border-radius: 12px; padding: 8px 14px; font-size: 0.85rem; font-family: 'Hind Siliguri', sans-serif; cursor: pointer; }
+.contact-list-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.contact-list-item img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #f9d423; flex-shrink: 0; }
+.contact-list-avatar { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+.contact-list-info { flex: 1; }
+.contact-list-name { font-weight: 600; font-size: 0.95rem; color: white; }
+.contact-list-rel { font-size: 0.78rem; color: rgba(255,255,255,0.5); }
+.section-label { font-size: 0.8rem; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin: 16px 0 8px; }
+.add-new-btn { width: 100%; background: linear-gradient(135deg, #43e97b, #38f9d7); color: #1a1a2e; border: none; border-radius: 14px; padding: 13px; font-size: 1rem; font-family: 'Hind Siliguri', sans-serif; font-weight: 700; cursor: pointer; margin-top: 10px; }
+.phone-prefix { display: flex; align-items: center; background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.2); border-radius: 10px; overflow: hidden; }
+.phone-prefix span { background: rgba(249,212,35,0.15); padding: 10px 12px; font-size: 0.95rem; color: #f9d423; border-right: 1px solid rgba(255,255,255,0.15); white-space: nowrap; font-weight: 600; }
+.phone-prefix input { flex: 1; border: none !important; border-radius: 0 !important; background: transparent; padding: 10px 12px; }
 </style>
 </head>
 <body>
@@ -100,13 +236,13 @@
   <button class="admin-btn" onclick="openAdmin()">⚙️ পরিচালনা</button>
 </div>
 
+<p class="drag-hint" id="dragHint" style="display:none;">✦ ধরে টেনে সাজান</p>
+
 <div class="grid" id="contactGrid"></div>
 
 <!-- ADMIN PANEL -->
 <div class="admin-panel" id="adminPanel" onclick="onBackdrop(event)">
   <div class="admin-sheet">
-
-    <!-- PIN -->
     <div id="pinScreen" class="pin-screen">
       <div class="admin-title">🔒 পাসওয়ার্ড দিন</div>
       <p>৪ সংখ্যার পিন দিন</p>
@@ -129,17 +265,14 @@
         <button class="pin-key del" onclick="pinDel()">⌫</button>
       </div>
       <div class="pin-error" id="pinError"></div>
-      <p style="font-size:0.75rem;color:#aaa;margin-top:14px;">ডিফল্ট পিন: ১২৩৪</p>
+      <p style="font-size:0.75rem;color:rgba(255,255,255,0.3);margin-top:14px;">ডিফল্ট পিন: ১২৩৪</p>
     </div>
 
-    <!-- ADMIN CONTENT -->
     <div id="adminContent" style="display:none;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
         <div class="admin-title" style="margin:0;">⚙️ পরিচিতি পরিচালনা</div>
         <button class="btn-danger" onclick="closeAdmin()">বন্ধ</button>
       </div>
-
-      <!-- List View -->
       <div id="contactListView">
         <div class="section-label">সকল পরিচিতি</div>
         <div id="adminContactList"></div>
@@ -147,33 +280,26 @@
         <div class="section-label" style="margin-top:24px;">পিন পরিবর্তন</div>
         <div style="display:flex;gap:8px;">
           <input type="number" id="newPinInput" placeholder="নতুন ৪ সংখ্যার পিন"
-            style="flex:1;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;
-            font-family:'Hind Siliguri',sans-serif;font-size:0.95rem;">
+            style="flex:1;padding:10px 12px;background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.2);
+            border-radius:10px;font-family:'Hind Siliguri',sans-serif;font-size:0.95rem;color:white;outline:none;">
           <button class="btn-primary" style="flex:none;padding:10px 16px;" onclick="changePin()">সেট</button>
         </div>
         <div id="pinChangeMsg" style="font-size:0.82rem;margin-top:6px;min-height:18px;"></div>
       </div>
 
-      <!-- Form View -->
       <div id="contactFormView" style="display:none;">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
           <button class="btn-secondary" style="flex:none;padding:8px 14px;" onclick="showContactList()">← ফিরে</button>
           <div class="admin-title" style="margin:0;" id="formTitle">নতুন পরিচিতি</div>
         </div>
-
-        <!-- Phone Book Button -->
-        <button class="btn-phonebook" onclick="pickContact()">
-          📒 ফোনবুক থেকে নাম ও নম্বর নিন
-        </button>
-
         <div class="form-group">
           <label>ছবি বেছে নিন</label>
-          <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(this)">
+          <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(this)" style="color:rgba(255,255,255,0.6);">
           <img id="photoPreview" class="photo-preview" src="" alt="" style="display:none;">
           <div id="photoPlaceholder" style="text-align:center;font-size:2rem;margin:8px 0;">👤</div>
         </div>
         <div class="form-group">
-          <label>নাম (বাংলায় লিখুন)</label>
+          <label>নাম</label>
           <input type="text" id="nameInput" placeholder="যেমন: রাফি">
         </div>
         <div class="form-group">
@@ -186,7 +312,7 @@
             <span>+88</span>
             <input type="tel" id="phoneInput" placeholder="01712345678" oninput="formatPhone(this)">
           </div>
-          <p style="font-size:0.75rem;color:#888;margin-top:4px;">+88 স্বয়ংক্রিয়ভাবে যুক্ত হবে</p>
+          <p style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:4px;">+88 স্বয়ংক্রিয়ভাবে যুক্ত হবে</p>
         </div>
         <div class="btn-row">
           <button class="btn-secondary" onclick="showContactList()">বাতিল</button>
@@ -195,7 +321,6 @@
         <div style="margin-top:10px;" id="deleteWrap"></div>
       </div>
     </div>
-
   </div>
 </div>
 
@@ -203,84 +328,143 @@
 const STORAGE_KEY='ammar_contacts_v1';
 const PIN_KEY='ammar_pin_v1';
 let contacts=[], editIndex=null, pinBuffer='', currentPhoto=null;
+let dragSrcIdx=null;
 
 function load(){try{contacts=JSON.parse(localStorage.getItem(STORAGE_KEY))||[];}catch(e){contacts=[];}}
 function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(contacts));}
 function getPin(){return localStorage.getItem(PIN_KEY)||'1234';}
 
-// ── FORMAT PHONE ──
-// Strips everything, removes leading +88 or 88, keeps local digits
 function formatPhone(input){
-  let v = input.value.replace(/\D/g,'');
-  if(v.startsWith('880')) v = v.slice(3);
-  else if(v.startsWith('88')) v = v.slice(2);
-  input.value = v;
+  let v=input.value.replace(/\D/g,'');
+  if(v.startsWith('880'))v=v.slice(3);
+  else if(v.startsWith('88'))v=v.slice(2);
+  input.value=v;
+}
+function buildFullPhone(n){
+  let v=n.replace(/\D/g,'');
+  if(v.startsWith('880'))v=v.slice(3);
+  else if(v.startsWith('88'))v=v.slice(2);
+  return '88'+v;
 }
 
-function buildFullPhone(localNum){
-  let v = localNum.replace(/\D/g,'');
-  if(v.startsWith('880')) v = v.slice(3);
-  else if(v.startsWith('88')) v = v.slice(2);
-  return '88' + v; // e.g. 8801712345678
-}
-
-// ── PHONEBOOK PICKER ──
-async function pickContact(){
-  if(!('contacts' in navigator && 'ContactsManager' in window)){
-    alert('এই ডিভাইসে ফোনবুক সুবিধা পাওয়া যাচ্ছে না। নম্বর ম্যানুয়ালি লিখুন।');
-    return;
-  }
-  try {
-    const props = ['name','tel'];
-    const opts = {multiple: false};
-    const results = await navigator.contacts.select(props, opts);
-    if(results && results.length > 0){
-      const contact = results[0];
-      if(contact.name && contact.name[0]){
-        document.getElementById('nameInput').value = contact.name[0];
-      }
-      if(contact.tel && contact.tel[0]){
-        let num = contact.tel[0].replace(/\D/g,'');
-        if(num.startsWith('880')) num = num.slice(3);
-        else if(num.startsWith('88')) num = num.slice(2);
-        document.getElementById('phoneInput').value = num;
-      }
-    }
-  } catch(err){
-    alert('ফোনবুক অ্যাক্সেস করা যায়নি। নম্বর ম্যানুয়ালি লিখুন।');
-  }
-}
-
-// ── GRID ──
+// ── RENDER GRID WITH DRAG ──
 function renderGrid(){
   const g=document.getElementById('contactGrid');
+  document.getElementById('dragHint').style.display=contacts.length?'block':'none';
   if(!contacts.length){
-    g.innerHTML=`<div class="empty-state" style="grid-column:1/-1;padding:60px 20px;">
+    g.innerHTML=`<div class="empty-state">
       <div style="font-size:3rem;">👨‍👩‍👧‍👦</div>
-      <p style="margin-top:12px;">এখনো কোনো পরিচিতি নেই।</p>
-      <p style="margin-top:6px;font-size:0.8rem;">⚙️ পরিচালনা বাটনে চাপ দিয়ে যোগ করুন।</p>
+      <p style="margin-top:12px;color:rgba(255,255,255,0.5);">এখনো কোনো পরিচিতি নেই।</p>
+      <p style="margin-top:6px;font-size:0.8rem;color:rgba(255,255,255,0.3);">⚙️ পরিচালনা বাটনে চাপ দিয়ে যোগ করুন।</p>
     </div>`;
     return;
   }
   g.innerHTML=contacts.map((c,i)=>`
-    <div class="card" onclick="openWhatsApp(${i})">
-      ${c.photo?`<img class="card-photo" src="${c.photo}" alt="${c.name}">`
-               :`<div class="card-photo-placeholder">👤</div>`}
-      <div class="call-badge">💬</div>
-      <div class="card-info">
-        <div class="card-name">${c.name}</div>
-        <div class="card-relation">${c.relation}</div>
+    <div class="card"
+      data-idx="${i}"
+      draggable="true"
+      ontouchstart="touchStart(event,${i})"
+      ontouchmove="touchMove(event)"
+      ontouchend="touchEnd(event,${i})"
+      ondragstart="dragStart(event,${i})"
+      ondragover="dragOver(event)"
+      ondrop="dragDrop(event,${i})"
+      ondragend="dragEnd(event)"
+      onclick="openWhatsApp(${i})">
+      <div class="card-inner">
+        ${c.photo?`<img class="card-photo" src="${c.photo}" alt="${c.name}">`
+                 :`<div class="card-photo-placeholder">👤</div>`}
+        <div class="card-info">
+          <div class="card-name">${c.name}</div>
+          <div class="card-relation">${c.relation}</div>
+        </div>
       </div>
+      <div class="call-badge">💬</div>
     </div>`).join('');
 }
 
 // ── OPEN WHATSAPP ──
-// Uses whatsapp:// deep link so WhatsApp opens as a separate app.
-// Pressing back in WhatsApp returns directly to this app.
 function openWhatsApp(i){
-  const phone = contacts[i].phone; // already stored as 880XXXXXXXXXX
-  // Try WhatsApp deep link first (opens app, not browser)
-  window.location.href = 'whatsapp://send?phone=' + phone;
+  if(dragSrcIdx!==null)return; // prevent call during drag
+  window.location.href='whatsapp://send?phone='+contacts[i].phone;
+}
+
+// ── DRAG & DROP (desktop) ──
+function dragStart(e,idx){
+  dragSrcIdx=idx;
+  e.currentTarget.classList.add('dragging');
+  e.dataTransfer.effectAllowed='move';
+}
+function dragOver(e){
+  e.preventDefault();
+  e.dataTransfer.dropEffect='move';
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('drag-over'));
+  e.currentTarget.classList.add('drag-over');
+}
+function dragDrop(e,idx){
+  e.preventDefault();
+  if(dragSrcIdx===null||dragSrcIdx===idx)return;
+  const moved=contacts.splice(dragSrcIdx,1)[0];
+  contacts.splice(idx,0,moved);
+  save();dragSrcIdx=null;renderGrid();
+}
+function dragEnd(e){
+  dragSrcIdx=null;
+  document.querySelectorAll('.card').forEach(c=>{c.classList.remove('dragging');c.classList.remove('drag-over');});
+}
+
+// ── TOUCH DRAG (mobile) ──
+let touchDragIdx=null, touchClone=null, touchTarget=null, touchMoved=false;
+
+function touchStart(e,idx){
+  touchMoved=false;
+  const timer=setTimeout(()=>{
+    touchDragIdx=idx;
+    const card=e.currentTarget;
+    const rect=card.getBoundingClientRect();
+    touchClone=card.cloneNode(true);
+    touchClone.style.cssText=`position:fixed;z-index:999;width:${rect.width}px;opacity:0.85;
+      pointer-events:none;top:${rect.top}px;left:${rect.left}px;transition:none;border-radius:22px;`;
+    document.body.appendChild(touchClone);
+    card.style.opacity='0.3';
+    navigator.vibrate&&navigator.vibrate(40);
+  },400);
+  e.currentTarget._timer=timer;
+}
+function touchMove(e){
+  if(touchDragIdx===null)return;
+  touchMoved=true;
+  e.preventDefault();
+  const t=e.touches[0];
+  if(touchClone){
+    touchClone.style.top=(t.clientY-70)+'px';
+    touchClone.style.left=(t.clientX-60)+'px';
+  }
+  const el=document.elementFromPoint(t.clientX,t.clientY);
+  const card=el&&el.closest('.card');
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('drag-over'));
+  if(card)card.classList.add('drag-over');
+  touchTarget=card;
+}
+function touchEnd(e,idx){
+  clearTimeout(e.currentTarget._timer);
+  if(touchClone){touchClone.remove();touchClone=null;}
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.opacity='';c.classList.remove('drag-over');
+  });
+  if(touchDragIdx!==null&&touchTarget){
+    const toIdx=parseInt(touchTarget.dataset.idx);
+    if(!isNaN(toIdx)&&toIdx!==touchDragIdx){
+      const moved=contacts.splice(touchDragIdx,1)[0];
+      contacts.splice(toIdx,0,moved);
+      save();renderGrid();
+    }
+  }
+  if(!touchMoved&&touchDragIdx===null){
+    // normal tap
+    openWhatsApp(idx);
+  }
+  touchDragIdx=null;touchTarget=null;touchMoved=false;
 }
 
 // ── ADMIN ──
@@ -293,7 +477,6 @@ function openAdmin(){
 }
 function closeAdmin(){document.getElementById('adminPanel').classList.remove('active');}
 function onBackdrop(e){if(e.target===document.getElementById('adminPanel'))closeAdmin();}
-
 function pinKey(d){if(pinBuffer.length>=4)return;pinBuffer+=d;updatePinDots();if(pinBuffer.length===4)verifyPin();}
 function pinDel(){pinBuffer=pinBuffer.slice(0,-1);updatePinDots();document.getElementById('pinError').textContent='';}
 function updatePinDots(){for(let i=0;i<4;i++)document.getElementById('d'+i).classList.toggle('filled',i<pinBuffer.length);}
@@ -310,15 +493,15 @@ function verifyPin(){
 function changePin(){
   const v=document.getElementById('newPinInput').value.trim();
   const m=document.getElementById('pinChangeMsg');
-  if(!/^\d{4}$/.test(v)){m.style.color='#e74c3c';m.textContent='৪ সংখ্যার নম্বর দিন।';return;}
+  if(!/^\d{4}$/.test(v)){m.style.color='#ff4e50';m.textContent='৪ সংখ্যার নম্বর দিন।';return;}
   localStorage.setItem(PIN_KEY,v);
-  m.style.color='green';m.textContent='✅ পিন পরিবর্তন হয়েছে।';
+  m.style.color='#43e97b';m.textContent='✅ পিন পরিবর্তন হয়েছে।';
   document.getElementById('newPinInput').value='';
   setTimeout(()=>m.textContent='',2500);
 }
 function renderAdminList(){
   const el=document.getElementById('adminContactList');
-  if(!contacts.length){el.innerHTML='<div class="empty-state">কোনো পরিচিতি নেই।</div>';return;}
+  if(!contacts.length){el.innerHTML='<div style="color:rgba(255,255,255,0.4);text-align:center;padding:20px;">কোনো পরিচিতি নেই।</div>';return;}
   el.innerHTML=contacts.map((c,i)=>`
     <div class="contact-list-item">
       ${c.photo?`<img src="${c.photo}">`:`<div class="contact-list-avatar">👤</div>`}
@@ -343,10 +526,9 @@ function showAddForm(idx){
     document.getElementById('formTitle').textContent='পরিচিতি সম্পাদনা';
     document.getElementById('nameInput').value=c.name;
     document.getElementById('relationInput').value=c.relation;
-    // show local part (strip leading 88)
-    let local = c.phone;
-    if(local.startsWith('880')) local=local.slice(3);
-    else if(local.startsWith('88')) local=local.slice(2);
+    let local=c.phone;
+    if(local.startsWith('880'))local=local.slice(3);
+    else if(local.startsWith('88'))local=local.slice(2);
     document.getElementById('phoneInput').value=local;
     if(c.photo){
       document.getElementById('photoPreview').src=c.photo;
@@ -385,7 +567,7 @@ function saveContact(){
   const relation=document.getElementById('relationInput').value.trim();
   const localNum=document.getElementById('phoneInput').value.trim();
   if(!name||!relation||!localNum){alert('সব তথ্য পূরণ করুন।');return;}
-  const phone=buildFullPhone(localNum); // stored as 880XXXXXXXXXX
+  const phone=buildFullPhone(localNum);
   const entry={name,relation,phone,photo:currentPhoto||null};
   if(editIndex!==null)contacts[editIndex]=entry;else contacts.push(entry);
   save();renderGrid();renderAdminList();showContactList();
