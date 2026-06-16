@@ -20,7 +20,6 @@
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   body{font-family:'Hind Siliguri',sans-serif;background:var(--cream);min-height:100vh;overflow-x:hidden;}
-
   .header{background:linear-gradient(135deg,var(--green-deep),var(--green-mid));color:white;padding:18px 20px 14px;
     text-align:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,0.25);}
   .header h1{font-size:1.6rem;font-weight:700;}
@@ -28,12 +27,9 @@
   .admin-btn{position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.15);
     border:1px solid rgba(255,255,255,0.3);color:white;font-size:0.72rem;
     font-family:'Hind Siliguri',sans-serif;padding:5px 10px;border-radius:20px;cursor:pointer;}
-
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:20px 16px;max-width:500px;margin:0 auto;}
-
   .card{background:white;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
-    cursor:pointer;border:2px solid transparent;position:relative;-webkit-tap-highlight-color:transparent;
-    text-decoration:none;display:block;}
+    cursor:pointer;border:2px solid transparent;position:relative;-webkit-tap-highlight-color:transparent;}
   .card:active{transform:scale(0.96);border-color:var(--gold);}
   .card-photo{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;}
   .card-photo-placeholder{width:100%;aspect-ratio:1/1;background:linear-gradient(135deg,#c8e6c9,#a5d6a7);
@@ -44,11 +40,10 @@
   .call-badge{position:absolute;top:8px;right:8px;background:#25D366;color:white;border-radius:50%;
     width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:1rem;
     box-shadow:0 2px 6px rgba(0,0,0,0.2);}
-
   /* ADMIN */
   .admin-panel{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;align-items:flex-end;justify-content:center;}
   .admin-panel.active{display:flex;}
-  .admin-sheet{background:white;width:100%;max-width:500px;border-radius:24px 24px 0 0;max-height:90vh;overflow-y:auto;padding:24px 20px 40px;}
+  .admin-sheet{background:white;width:100%;max-width:500px;border-radius:24px 24px 0 0;max-height:92vh;overflow-y:auto;padding:24px 20px 40px;}
   .admin-title{font-size:1.2rem;font-weight:700;color:var(--green-deep);margin-bottom:16px;text-align:center;}
   .pin-screen{text-align:center;}
   .pin-screen p{color:#444;margin-bottom:16px;font-size:0.95rem;}
@@ -66,7 +61,8 @@
   .form-group input{width:100%;padding:10px 14px;border:1.5px solid #ddd;border-radius:10px;
     font-size:0.95rem;font-family:'Hind Siliguri',sans-serif;color:var(--text-dark);outline:none;}
   .form-group input:focus{border-color:var(--green-mid);}
-  .photo-preview{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid var(--green-light);margin:8px auto;display:block;}
+  .photo-preview{width:80px;height:80px;border-radius:50%;object-fit:cover;
+    border:3px solid var(--green-light);margin:8px auto;display:block;}
   .btn-row{display:flex;gap:10px;margin-top:16px;}
   .btn-primary{flex:1;background:var(--green-mid);color:white;border:none;border-radius:12px;padding:12px;
     font-size:1rem;font-family:'Hind Siliguri',sans-serif;font-weight:600;cursor:pointer;}
@@ -74,17 +70,26 @@
     padding:12px;font-size:1rem;font-family:'Hind Siliguri',sans-serif;cursor:pointer;}
   .btn-danger{background:#fff0f0;color:#e74c3c;border:1.5px solid #fdd;border-radius:12px;
     padding:8px 14px;font-size:0.85rem;font-family:'Hind Siliguri',sans-serif;cursor:pointer;}
+  .btn-phonebook{width:100%;background:linear-gradient(135deg,#1565c0,#1976d2);color:white;border:none;
+    border-radius:12px;padding:12px;font-size:1rem;font-family:'Hind Siliguri',sans-serif;
+    font-weight:600;cursor:pointer;margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:8px;}
   .contact-list-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f0f0;}
-  .contact-list-item img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--green-light);flex-shrink:0;}
+  .contact-list-item img{width:44px;height:44px;border-radius:50%;object-fit:cover;
+    border:2px solid var(--green-light);flex-shrink:0;}
   .contact-list-avatar{width:44px;height:44px;border-radius:50%;background:var(--green-light);
     display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
   .contact-list-info{flex:1;}
   .contact-list-name{font-weight:600;font-size:0.95rem;}
   .contact-list-rel{font-size:0.78rem;color:var(--green-mid);}
   .section-label{font-size:0.8rem;font-weight:700;color:#444;text-transform:uppercase;letter-spacing:1px;margin:16px 0 8px;}
-  .add-new-btn{width:100%;background:linear-gradient(135deg,var(--green-mid),var(--green-light));color:white;border:none;
-    border-radius:14px;padding:13px;font-size:1rem;font-family:'Hind Siliguri',sans-serif;font-weight:700;cursor:pointer;margin-top:10px;}
+  .add-new-btn{width:100%;background:linear-gradient(135deg,var(--green-mid),var(--green-light));color:white;
+    border:none;border-radius:14px;padding:13px;font-size:1rem;font-family:'Hind Siliguri',sans-serif;
+    font-weight:700;cursor:pointer;margin-top:10px;}
   .empty-state{text-align:center;color:#aaa;padding:30px 0;font-size:0.9rem;}
+  .phone-prefix{display:flex;align-items:center;border:1.5px solid #ddd;border-radius:10px;overflow:hidden;}
+  .phone-prefix span{background:#f0f0f0;padding:10px 12px;font-size:0.95rem;color:#555;border-right:1px solid #ddd;white-space:nowrap;}
+  .phone-prefix input{flex:1;border:none!important;border-radius:0!important;padding:10px 12px;}
+  .phone-prefix input:focus{outline:none;}
 </style>
 </head>
 <body>
@@ -100,6 +105,8 @@
 <!-- ADMIN PANEL -->
 <div class="admin-panel" id="adminPanel" onclick="onBackdrop(event)">
   <div class="admin-sheet">
+
+    <!-- PIN -->
     <div id="pinScreen" class="pin-screen">
       <div class="admin-title">🔒 পাসওয়ার্ড দিন</div>
       <p>৪ সংখ্যার পিন দিন</p>
@@ -125,11 +132,14 @@
       <p style="font-size:0.75rem;color:#aaa;margin-top:14px;">ডিফল্ট পিন: ১২৩৪</p>
     </div>
 
+    <!-- ADMIN CONTENT -->
     <div id="adminContent" style="display:none;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
         <div class="admin-title" style="margin:0;">⚙️ পরিচিতি পরিচালনা</div>
         <button class="btn-danger" onclick="closeAdmin()">বন্ধ</button>
       </div>
+
+      <!-- List View -->
       <div id="contactListView">
         <div class="section-label">সকল পরিচিতি</div>
         <div id="adminContactList"></div>
@@ -137,17 +147,25 @@
         <div class="section-label" style="margin-top:24px;">পিন পরিবর্তন</div>
         <div style="display:flex;gap:8px;">
           <input type="number" id="newPinInput" placeholder="নতুন ৪ সংখ্যার পিন"
-            style="flex:1;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;font-family:'Hind Siliguri',sans-serif;font-size:0.95rem;">
+            style="flex:1;padding:10px 12px;border:1.5px solid #ddd;border-radius:10px;
+            font-family:'Hind Siliguri',sans-serif;font-size:0.95rem;">
           <button class="btn-primary" style="flex:none;padding:10px 16px;" onclick="changePin()">সেট</button>
         </div>
         <div id="pinChangeMsg" style="font-size:0.82rem;margin-top:6px;min-height:18px;"></div>
       </div>
 
+      <!-- Form View -->
       <div id="contactFormView" style="display:none;">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
           <button class="btn-secondary" style="flex:none;padding:8px 14px;" onclick="showContactList()">← ফিরে</button>
           <div class="admin-title" style="margin:0;" id="formTitle">নতুন পরিচিতি</div>
         </div>
+
+        <!-- Phone Book Button -->
+        <button class="btn-phonebook" onclick="pickContact()">
+          📒 ফোনবুক থেকে নাম ও নম্বর নিন
+        </button>
+
         <div class="form-group">
           <label>ছবি বেছে নিন</label>
           <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(this)">
@@ -155,7 +173,7 @@
           <div id="photoPlaceholder" style="text-align:center;font-size:2rem;margin:8px 0;">👤</div>
         </div>
         <div class="form-group">
-          <label>নাম (বাংলায়)</label>
+          <label>নাম (বাংলায় লিখুন)</label>
           <input type="text" id="nameInput" placeholder="যেমন: রাফি">
         </div>
         <div class="form-group">
@@ -163,8 +181,12 @@
           <input type="text" id="relationInput" placeholder="যেমন: বড়ো ছেলে">
         </div>
         <div class="form-group">
-          <label>WhatsApp নম্বর (দেশ কোড সহ)</label>
-          <input type="tel" id="phoneInput" placeholder="+8801712345678">
+          <label>WhatsApp নম্বর</label>
+          <div class="phone-prefix">
+            <span>+88</span>
+            <input type="tel" id="phoneInput" placeholder="01712345678" oninput="formatPhone(this)">
+          </div>
+          <p style="font-size:0.75rem;color:#888;margin-top:4px;">+88 স্বয়ংক্রিয়ভাবে যুক্ত হবে</p>
         </div>
         <div class="btn-row">
           <button class="btn-secondary" onclick="showContactList()">বাতিল</button>
@@ -173,6 +195,7 @@
         <div style="margin-top:10px;" id="deleteWrap"></div>
       </div>
     </div>
+
   </div>
 </div>
 
@@ -184,6 +207,49 @@ let contacts=[], editIndex=null, pinBuffer='', currentPhoto=null;
 function load(){try{contacts=JSON.parse(localStorage.getItem(STORAGE_KEY))||[];}catch(e){contacts=[];}}
 function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(contacts));}
 function getPin(){return localStorage.getItem(PIN_KEY)||'1234';}
+
+// ── FORMAT PHONE ──
+// Strips everything, removes leading +88 or 88, keeps local digits
+function formatPhone(input){
+  let v = input.value.replace(/\D/g,'');
+  if(v.startsWith('880')) v = v.slice(3);
+  else if(v.startsWith('88')) v = v.slice(2);
+  input.value = v;
+}
+
+function buildFullPhone(localNum){
+  let v = localNum.replace(/\D/g,'');
+  if(v.startsWith('880')) v = v.slice(3);
+  else if(v.startsWith('88')) v = v.slice(2);
+  return '88' + v; // e.g. 8801712345678
+}
+
+// ── PHONEBOOK PICKER ──
+async function pickContact(){
+  if(!('contacts' in navigator && 'ContactsManager' in window)){
+    alert('এই ডিভাইসে ফোনবুক সুবিধা পাওয়া যাচ্ছে না। নম্বর ম্যানুয়ালি লিখুন।');
+    return;
+  }
+  try {
+    const props = ['name','tel'];
+    const opts = {multiple: false};
+    const results = await navigator.contacts.select(props, opts);
+    if(results && results.length > 0){
+      const contact = results[0];
+      if(contact.name && contact.name[0]){
+        document.getElementById('nameInput').value = contact.name[0];
+      }
+      if(contact.tel && contact.tel[0]){
+        let num = contact.tel[0].replace(/\D/g,'');
+        if(num.startsWith('880')) num = num.slice(3);
+        else if(num.startsWith('88')) num = num.slice(2);
+        document.getElementById('phoneInput').value = num;
+      }
+    }
+  } catch(err){
+    alert('ফোনবুক অ্যাক্সেস করা যায়নি। নম্বর ম্যানুয়ালি লিখুন।');
+  }
+}
 
 // ── GRID ──
 function renderGrid(){
@@ -197,8 +263,9 @@ function renderGrid(){
     return;
   }
   g.innerHTML=contacts.map((c,i)=>`
-    <div class="card" onclick="openWhatsApp('${c.phone.replace(/\D/g,'')}')">
-      ${c.photo?`<img class="card-photo" src="${c.photo}" alt="${c.name}">`:`<div class="card-photo-placeholder">👤</div>`}
+    <div class="card" onclick="openWhatsApp(${i})">
+      ${c.photo?`<img class="card-photo" src="${c.photo}" alt="${c.name}">`
+               :`<div class="card-photo-placeholder">👤</div>`}
       <div class="call-badge">💬</div>
       <div class="card-info">
         <div class="card-name">${c.name}</div>
@@ -207,11 +274,13 @@ function renderGrid(){
     </div>`).join('');
 }
 
-// ── OPEN WHATSAPP CHAT DIRECTLY ──
-// Uses window.open with _blank so the app stays in background.
-// When user closes WhatsApp they return to the app automatically.
-function openWhatsApp(phone){
-  window.open('https://wa.me/' + phone, '_blank');
+// ── OPEN WHATSAPP ──
+// Uses whatsapp:// deep link so WhatsApp opens as a separate app.
+// Pressing back in WhatsApp returns directly to this app.
+function openWhatsApp(i){
+  const phone = contacts[i].phone; // already stored as 880XXXXXXXXXX
+  // Try WhatsApp deep link first (opens app, not browser)
+  window.location.href = 'whatsapp://send?phone=' + phone;
 }
 
 // ── ADMIN ──
@@ -255,7 +324,7 @@ function renderAdminList(){
       ${c.photo?`<img src="${c.photo}">`:`<div class="contact-list-avatar">👤</div>`}
       <div class="contact-list-info">
         <div class="contact-list-name">${c.name}</div>
-        <div class="contact-list-rel">${c.relation} · ${c.phone}</div>
+        <div class="contact-list-rel">${c.relation} · +${c.phone}</div>
       </div>
       <button class="btn-danger" onclick="showAddForm(${i})">✏️</button>
     </div>`).join('');
@@ -274,7 +343,11 @@ function showAddForm(idx){
     document.getElementById('formTitle').textContent='পরিচিতি সম্পাদনা';
     document.getElementById('nameInput').value=c.name;
     document.getElementById('relationInput').value=c.relation;
-    document.getElementById('phoneInput').value=c.phone;
+    // show local part (strip leading 88)
+    let local = c.phone;
+    if(local.startsWith('880')) local=local.slice(3);
+    else if(local.startsWith('88')) local=local.slice(2);
+    document.getElementById('phoneInput').value=local;
     if(c.photo){
       document.getElementById('photoPreview').src=c.photo;
       document.getElementById('photoPreview').style.display='block';
@@ -284,7 +357,8 @@ function showAddForm(idx){
       document.getElementById('photoPreview').style.display='none';
       document.getElementById('photoPlaceholder').style.display='block';
     }
-    document.getElementById('deleteWrap').innerHTML=`<button class="btn-danger" style="width:100%;padding:12px;" onclick="deleteContact(${idx})">🗑️ এই পরিচিতি মুছুন</button>`;
+    document.getElementById('deleteWrap').innerHTML=
+      `<button class="btn-danger" style="width:100%;padding:12px;" onclick="deleteContact(${idx})">🗑️ এই পরিচিতি মুছুন</button>`;
   } else {
     document.getElementById('formTitle').textContent='নতুন পরিচিতি';
     document.getElementById('nameInput').value='';
@@ -298,17 +372,20 @@ function showAddForm(idx){
 function previewPhoto(input){
   const file=input.files[0];if(!file)return;
   const r=new FileReader();
-  r.onload=e=>{currentPhoto=e.target.result;
+  r.onload=e=>{
+    currentPhoto=e.target.result;
     document.getElementById('photoPreview').src=currentPhoto;
     document.getElementById('photoPreview').style.display='block';
-    document.getElementById('photoPlaceholder').style.display='none';};
+    document.getElementById('photoPlaceholder').style.display='none';
+  };
   r.readAsDataURL(file);
 }
 function saveContact(){
   const name=document.getElementById('nameInput').value.trim();
   const relation=document.getElementById('relationInput').value.trim();
-  const phone=document.getElementById('phoneInput').value.trim();
-  if(!name||!relation||!phone){alert('সব তথ্য পূরণ করুন।');return;}
+  const localNum=document.getElementById('phoneInput').value.trim();
+  if(!name||!relation||!localNum){alert('সব তথ্য পূরণ করুন।');return;}
+  const phone=buildFullPhone(localNum); // stored as 880XXXXXXXXXX
   const entry={name,relation,phone,photo:currentPhoto||null};
   if(editIndex!==null)contacts[editIndex]=entry;else contacts.push(entry);
   save();renderGrid();renderAdminList();showContactList();
